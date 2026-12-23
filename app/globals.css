@@ -1,0 +1,25 @@
+@import "tailwindcss";
+body{background:#F5F8FC;color:#14233D;font-family:"Segoe UI",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+.card{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:1.25rem}
+.lift-card{transition:transform .2s,box-shadow .2s}.lift-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #2463c522}
+.btn{display:inline-block;background:#2463C5;color:#fff;border-radius:10px;padding:.7rem 1.3rem;font-weight:600;transition:.2s}.btn:hover{background:#14233D;transform:translateY(-2px)}
+:focus-visible{outline:3px solid #2463C5;outline-offset:2px}
+/* Hero: truck, workers and loaded cartons share one 12s timeline */
+.truck,.wheel,.worker,.carry,.loaded{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear}
+.truck{animation-name:drive}.wheel{animation-name:spin}.worker{animation-name:walk}.carry{animation-name:carry}
+@keyframes drive{0%{transform:translateX(480px);animation-timing-function:ease-out}20%,76%{transform:translateX(0);animation-timing-function:ease-in}94%{transform:translateX(-420px);opacity:1}95%{transform:translateX(-420px);opacity:0}99%{transform:translateX(480px);opacity:0}100%{transform:translateX(480px);opacity:1}}
+@keyframes spin{0%{transform:rotate(0)}20%,76%{transform:rotate(-1440deg)}95%,100%{transform:rotate(-2880deg)}}
+.l0{animation-name:load0}@keyframes load0{0%,31%{opacity:0}31.1%,96%{opacity:1}97%,100%{opacity:0}}
+.l1{animation-name:load1}@keyframes load1{0%,49%{opacity:0}49.1%,96%{opacity:1}97%,100%{opacity:0}}
+.l2{animation-name:load2}@keyframes load2{0%,67%{opacity:0}67.1%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes walk{0%,20%{transform:translateX(0)}23%{transform:translateX(0)}31%,32%{transform:translateX(-118px)}38%{transform:translateX(0)}41%{transform:translateX(0)}49%,50%{transform:translateX(-118px)}56%{transform:translateX(0)}59%{transform:translateX(0)}67%,68%{transform:translateX(-118px)}74%{transform:translateX(0)}100%{transform:translateX(0)}}
+@keyframes carry{0%,20%{opacity:0;transform:translateY(14px)}21%{opacity:1;transform:translateY(14px)}23%{opacity:1;transform:translateY(0)}31%{opacity:1;transform:translate(0,-6px)}31.1%,38%{opacity:0;transform:translateY(14px)}39%{opacity:1;transform:translateY(14px)}41%{opacity:1;transform:translateY(0)}49%{opacity:1;transform:translate(0,-6px)}49.1%,56%{opacity:0;transform:translateY(14px)}57%{opacity:1;transform:translateY(14px)}59%{opacity:1;transform:translateY(0)}67%{opacity:1;transform:translate(0,-6px)}67.1%,74%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
+.bob{animation:bob .4s ease-in-out infinite alternate}.leg{animation:step .4s ease-in-out infinite alternate;transform-origin:0 -18px}.alt{animation-direction:alternate-reverse}
+.forklift{animation:roam 9s ease-in-out infinite}.lift{animation:raise 9s ease-in-out infinite}
+.parcels{animation:convey 3s linear infinite}.belt{animation:dash 1s linear infinite}.pin{animation:float 1.8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}@keyframes step{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes roam{0%,15%,100%{transform:translateX(0)}50%,70%{transform:translateX(330px)}}
+@keyframes raise{0%,100%{transform:translateY(0)}12%,45%{transform:translateY(-8px)}58%,68%{transform:translateY(-34px)}80%{transform:translateY(-8px)}}
+@keyframes convey{to{transform:translateX(80px)}}@keyframes dash{to{stroke-dashoffset:-20}}@keyframes float{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.carry{opacity:0}}
